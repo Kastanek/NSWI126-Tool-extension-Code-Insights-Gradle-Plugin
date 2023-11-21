@@ -1,0 +1,30 @@
+buildscript {
+    dependencies {
+        classpath  files('libs/gradle_plugins-1.0.jar') // Check if this matches your plugin JAR's name
+    }
+}
+plugins {
+    id 'java'
+}
+apply plugin: 'cz.cuni.mff.gradleplugin.filesize'
+
+fileSizeConfig {
+    extensions = [] // specify the desired file extensions
+}
+
+group 'org.example'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.1'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1'
+}
+
+
+test {
+    useJUnitPlatform()
+}

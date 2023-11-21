@@ -1,0 +1,24 @@
+plugins {
+    id 'java'
+    id 'java-gradle-plugin'
+}
+
+gradlePlugin {
+    plugins {
+        myPlugin {
+            id = 'cz.cuni.mff.gradleplugin.filesize'
+            implementationClass = 'cz.cuni.mff.gradleplugin.FileSizePlugin'
+        }
+    }
+}
+
+group 'cz.cuni.mff.gradleplugin' // Your organization's or project's group ID
+version '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Your plugin's dependencies (if any)
+}
