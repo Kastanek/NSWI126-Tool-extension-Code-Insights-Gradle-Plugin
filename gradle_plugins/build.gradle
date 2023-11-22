@@ -5,9 +5,13 @@ plugins {
 
 gradlePlugin {
     plugins {
-        myPlugin {
+        filesize {
             id = 'cz.cuni.mff.gradleplugin.filesize'
-            implementationClass = 'cz.cuni.mff.gradleplugin.FileSizePlugin'
+            implementationClass = 'cz.cuni.mff.gradleplugin.filesize.FileSizePlugin'
+        }
+        linecount{
+            id = 'cz.cuni.mff.gradleplugin.linecount'
+            implementationClass = 'cz.cuni.mff.gradleplugin.linecount.LineCountPlugin'
         }
     }
 }
