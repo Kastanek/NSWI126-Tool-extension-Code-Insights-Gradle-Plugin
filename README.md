@@ -1,6 +1,8 @@
 # Code Insights gradle plugin
-- plugin pro gradle umožňující uživateli zobrazit statistiky ohledně počtu řádků a velikostí jednotlivých souborů
-
+- plugin pro gradle umožňující uživateli pomocí gradle tasků zobrazit statistiky ohledně počtu řádků a velikostí jednotlivých souborů
+- obsahuje dva tasky
+  - `gradle linesInsights`
+  - `gradle sizeInsights`
 ## Tvorba pluginu
 - projekt [gradle_plugins](./gradle_plugins) obsahuje dva package:
   - [filesize](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/filesize/) obsahuje zdrojové kódy pro filesize plugin
@@ -13,30 +15,30 @@
 ```groovy
 buildscript {
     dependencies {
-        classpath  files('libs/gradle_plugins-1.0.jar')
+        classpath files('libs/code_insights.jar')
     }
 }
 plugins {
     id 'java'
 }
-apply plugin: 'cz.cuni.mff.gradleplugin.filesize'
-apply plugin: 'cz.cuni.mff.gradleplugin.linecount'
+apply plugin: 'cz.cuni.mff.gradleplugin.sizeinsights'
+apply plugin: 'cz.cuni.mff.gradleplugin.linesinsights'
 
-fileSizeConfig {
-    extensions = [] // specify the desired file extensions
+sizeInsightsConfig {
+    extensions = [] // File extensions without the dot eg. 'java', 'json'
     dir = 'src'
     outputFormat = 'pretty'
 }
 
-lineCountConfig {
-    extensions = []
+linesInsightsConfig {
+    extensions = []  // File extensions without the dot eg. 'java', 'json'
     ignoreEmpty = true
     outputFormat = 'pretty' // Options: 'simple' or 'pretty'
     dir = 'src'
 }
 ```
 - nyní stačí z kořene projektu spustit konkrétní plugin
-- `gradle calculateFileSize` / `gradle countLines`
+- `gradle sizeInsights` / `gradle linesInsights`
 ### Konfigurace
 - jak lze vidět na předchozím fragmentu, oba pluginy poskytují několik konfiguračních možností
 #### extensions
@@ -47,11 +49,11 @@ lineCountConfig {
 - zpravidla adresář `src`, default kořenový adresář
 #### outputFormat
 - možnosti
-  - simple - vypíše soubory pouze pod sebe s příslušnou hodnotou
+  - simple - default, vypíše soubory pouze pod sebe s příslušnou hodnotou
   - pretty - vypíše soubory včetně adresářu ve stromovité struktuře
 #### ignoreEmpty
 - pouze pro lineCount plugin
 - možnosti:
  - true - ignoruje prázdné řádky v souboru
- - false - započítává do výsledku i prázdné řádky
+ - false - default, započítává do výsledku i prázdné řádky
 
