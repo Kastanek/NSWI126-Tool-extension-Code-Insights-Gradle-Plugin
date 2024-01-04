@@ -10,13 +10,13 @@ apply plugin: 'cz.cuni.mff.gradleplugin.filesize'
 apply plugin: 'cz.cuni.mff.gradleplugin.linecount'
 
 fileSizeConfig {
-    extensions = [".java"] // specify the desired file extensions
+    extensions = [] // specify the desired file extensions
     dir="src"
     outputFormat="pretty"
 }
 
 lineCountConfig {
-    extensions = ['.java', '.groovy','json']
+    extensions = []
     ignoreEmpty = true
     outputFormat = 'pretty' // Options: 'simple' or 'pretty'
     dir='src'

@@ -27,6 +27,8 @@ public class LineCountPlugin implements Plugin<Project> {
         private static final String[] COLORS = {"\u001B[31m", "\u001B[32m", "\u001B[33m", "\u001B[34m", "\u001B[35m", "\u001B[36m"};
         private static final String RESET_COLOR = "\u001B[0m";
         private static final String ORANGE_COLOR = "\u001B[38;5;208m";
+        private static final String GREY_COLOR = "\u001B[37m";
+
         @TaskAction
         public void countLines() {
             LineCountExtension extension = getProject().getExtensions().findByType(LineCountExtension.class);
@@ -41,7 +43,7 @@ public class LineCountPlugin implements Plugin<Project> {
 
             try (Stream<Path> paths = Files.walk(startPath)) {
                 paths.filter(Files::isRegularFile)
-                        .filter(path -> extensions == null || extensions.stream().anyMatch(ext -> path.toString().endsWith(ext)))
+                        .filter(path -> extensions == null || extension.getExtensions().isEmpty() || extensions.stream().anyMatch(ext -> path.toString().endsWith("." + ext)))
                         .forEach(path -> {
                             long lineCount = countFileLines(path.toFile(), ignoreEmpty);
                             lineCounts.put(path, lineCount);
@@ -58,10 +60,8 @@ public class LineCountPlugin implements Plugin<Project> {
                 lineCounts.forEach((path, count) -> System.out.println(path + ": " + count + " lines"));
             }
             System.out.println();
-            System.out.println();
             System.out.println(ORANGE_COLOR + "Total Line Count: " + totalCount + RESET_COLOR);
         }
-
 
 
         private void printPretty(Path startPath, Map<Path, Long> lineCounts) {
@@ -86,7 +86,7 @@ public class LineCountPlugin implements Plugin<Project> {
 
             if (!relativePath.toString().isEmpty() && directoryCounts.getOrDefault(relativePath, 0L) > 0) {
                 String color = depth < COLORS.length ? COLORS[depth] : COLORS[depth % COLORS.length];
-                System.out.println(indent(depth) + color + relativePath.getFileName() + RESET_COLOR + ORANGE_COLOR + " (" + directoryCounts.get(relativePath) + ")" + RESET_COLOR);
+                System.out.println(indent(depth) + color + relativePath.getFileName() + RESET_COLOR + GREY_COLOR + " (" + directoryCounts.get(relativePath) + ")" + RESET_COLOR);
             }
 
             try (Stream<Path> stream = Files.list(currentPath)) {
@@ -115,7 +115,6 @@ public class LineCountPlugin implements Plugin<Project> {
                 return 0;
             }
         }
-
     }
 }
 

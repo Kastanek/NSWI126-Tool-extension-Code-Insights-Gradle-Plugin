@@ -24,5 +24,8 @@ repositories {
 }
 
 dependencies {
-    // Your plugin's dependencies (if any)
+
+}
+jar{
+    archiveName "code_insights.jar"
 }

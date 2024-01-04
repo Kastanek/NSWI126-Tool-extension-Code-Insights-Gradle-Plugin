@@ -5,26 +5,27 @@ import org.gradle.api.Plugin;
 import org.gradle.api.Project;
 import org.gradle.api.tasks.TaskAction;
 
-import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Stream;
 
-import static org.apache.tools.ant.Project.getProject;
-
+/**
+ * Files size plugin implementation
+ */
 public class FileSizePlugin implements Plugin<Project> {
+    /**
+     * Defines plugin behaviour
+     * @param project Project the plugin is applied to
+     */
     @Override
     public void apply(Project project) {
-        // Register the extension
         project.getExtensions().create("fileSizeConfig", FileSizeExtension.class);
 
-        // Create the task
         project.getTasks().create("calculateFileSize", FileSizeTask.class);
     }
 
@@ -32,6 +33,7 @@ public class FileSizePlugin implements Plugin<Project> {
         private static final String[] COLORS = {"\u001B[31m", "\u001B[32m", "\u001B[33m", "\u001B[34m", "\u001B[35m", "\u001B[36m"};
         private static final String RESET_COLOR = "\u001B[0m";
         private static final String ORANGE_COLOR = "\u001B[38;5;208m";
+        private static final String GRAY="\u001B[37m";
 
         @TaskAction
         public void calculateFileSize() {
@@ -46,7 +48,7 @@ public class FileSizePlugin implements Plugin<Project> {
 
             try (Stream<Path> paths = Files.walk(startPath)) {
                 paths.filter(Files::isRegularFile)
-                        .filter(path -> extensions == null || extensions.stream().anyMatch(ext -> path.toString().endsWith(ext)))
+                        .filter(path -> extensions == null ||  extension.getExtensions().isEmpty() || extensions.stream().anyMatch(ext -> path.toString().endsWith(ext)))
                         .forEach(path -> {
                             long fileSize = path.toFile().length();
                             fileSizes.put(path, fileSize);
@@ -62,11 +64,11 @@ public class FileSizePlugin implements Plugin<Project> {
 
                 fileSizes.forEach((path, size) -> System.out.println(path + ": " + size + " bytes"));
             }
+            System.out.println();
             System.out.println(ORANGE_COLOR + "Total File Size: " + totalSize.get() + " bytes" + RESET_COLOR);
         }
 
         private void printPretty(Path startPath, Map<Path, Long> fileSizes) {
-            // Accumulate file sizes for all parent directories
             Map<Path, Long> directorySizes = new HashMap<>();
             fileSizes.forEach((file, size) -> {
                 Path parent = startPath.relativize(file).getParent();
@@ -76,7 +78,7 @@ public class FileSizePlugin implements Plugin<Project> {
                 }
             });
 
-            
+
             printDirectory(startPath, startPath, 0, directorySizes, fileSizes);
         }
 
@@ -86,7 +88,7 @@ public class FileSizePlugin implements Plugin<Project> {
 
             if (!relativePath.toString().isEmpty() && directorySizes.getOrDefault(relativePath, 0L) > 0) {
                 String color = depth < COLORS.length ? COLORS[depth] : COLORS[depth % COLORS.length];
-                System.out.println(indent(depth) + color + relativePath.getFileName() + RESET_COLOR + ORANGE_COLOR + " (" + directorySizes.get(relativePath) + ")" + RESET_COLOR);
+                System.out.println(indent(depth) + color + relativePath.getFileName() + RESET_COLOR + GRAY + " (" + directorySizes.get(relativePath) + ")" + RESET_COLOR);
             }
 
             try (Stream<Path> stream = Files.list(currentPath)) {
