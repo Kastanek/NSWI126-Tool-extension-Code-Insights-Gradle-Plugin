@@ -2,8 +2,12 @@
 - plugin pro gradle umožňující uživateli zobrazit statistiky ohledně počtu řádků a velikostí jednotlivých souborů
 
 ## Tvorba pluginu
-- projekt []()
+- projekt [gradle_plugins](./gradle_plugins) obsahuje dva package:
+  - [filesize](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/filesize/) obsahuje zdrojové kódy pro filesize plugin
+  - [linecont](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/linecount/) obsahuje zdrojové kódy pro linecount plugin
+- spuštěním příkazu `gradle build` z adresáře [gradle_plugins](./gradle_plugins/) dojde k vytvoření `code_insights.jar` obsahující oba funkční pluginy připravené k použití
 ## Použití
+- projekt [applyplugin](./applyplugin/) obsahuje ukázkové použití pluginu, důležitý je adresář libs a build.gradle
 - pro účely předmětu není plugin publikován v [Gradle Plugin Portal](https://plugins.gradle.org/), je tedy nutné přidat .jar soubor do projektu, v tomto případě doporučuji vytvořit v rkořenovém adresáři projetku adresář `libs` a do něj .jar přidat
 - nyní je třeba upravit `build.gradle`(Groovy) přidáním následujících konfiguračních fragmentů
 ```groovy
@@ -31,4 +35,23 @@ lineCountConfig {
     dir='src'
 }
 ```
+- nyní stačí z kořene našeho projektu spustit konkrétní plugin
+- `gradle calculateFileSize` / `gradle countLines`
+### Konfigurace
+- jak lze vidět na předchozím fragmentu, oba pluginy poskytují několik konfiguračních možností
+#### extensions
+- list koncovek souborů, pro které chceme plugin aplikovat, default všechny
+- příklad `extensions = [java, kt, json]`
+#### dir
+- zdrojový adresář pro rekurzivní aplikaci pluginu pro adresář samotný a všechny jeho podadresáře
+- zpravidla adresář `src`, default kořenový adresář
+#### outputFormat
+- možnosti
+  - simple - vypíše soubory pouze pod sebe s příslušnou hodnotou
+  - pretty - vypíše soubory včetně adresářu ve stromovité struktuře
+#### ignoreEmpty
+- pouze pro lineCount plugin
+- možnosti:
+ - true - ignoruje prázdné řádky v souboru
+ - false - započítává do výsledku i prázdné řádky
 
