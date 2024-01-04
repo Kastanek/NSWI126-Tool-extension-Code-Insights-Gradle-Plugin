@@ -35,7 +35,7 @@ lineCountConfig {
     dir = 'src'
 }
 ```
-- nyní stačí z kořene našeho projektu spustit konkrétní plugin
+- nyní stačí z kořene projektu spustit konkrétní plugin
 - `gradle calculateFileSize` / `gradle countLines`
 ### Konfigurace
 - jak lze vidět na předchozím fragmentu, oba pluginy poskytují několik konfiguračních možností
