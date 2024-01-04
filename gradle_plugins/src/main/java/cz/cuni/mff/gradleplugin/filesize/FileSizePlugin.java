@@ -14,14 +14,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Stream;
 
-/**
- * Files size plugin implementation
- */
 public class FileSizePlugin implements Plugin<Project> {
-    /**
-     * Defines plugin behaviour
-     * @param project Project the plugin is applied to
-     */
     @Override
     public void apply(Project project) {
         project.getExtensions().create("fileSizeConfig", FileSizeExtension.class);

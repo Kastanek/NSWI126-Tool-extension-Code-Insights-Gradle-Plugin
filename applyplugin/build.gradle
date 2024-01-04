@@ -1,6 +1,6 @@
 buildscript {
     dependencies {
-        classpath  files('libs/gradle_plugins-1.0.jar') // Check if this matches your plugin JAR's name
+        classpath files('libs/gradle_plugins-1.0.jar')
     }
 }
 plugins {
@@ -10,16 +10,16 @@ apply plugin: 'cz.cuni.mff.gradleplugin.filesize'
 apply plugin: 'cz.cuni.mff.gradleplugin.linecount'
 
 fileSizeConfig {
-    extensions = [] // specify the desired file extensions
-    dir="src"
-    outputFormat="pretty"
+    extensions = [] // File extensions without the dot eg. 'java', 'json'
+    dir = 'src'
+    outputFormat = 'pretty'
 }
 
 lineCountConfig {
-    extensions = []
+    extensions = []  // File extensions without the dot eg. 'java', 'json'
     ignoreEmpty = true
     outputFormat = 'pretty' // Options: 'simple' or 'pretty'
-    dir='src'
+    dir = 'src'
 }
 
 
