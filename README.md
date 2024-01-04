@@ -24,15 +24,15 @@ apply plugin: 'cz.cuni.mff.gradleplugin.linecount'
 
 fileSizeConfig {
     extensions = [] // specify the desired file extensions
-    dir="src"
-    outputFormat="pretty"
+    dir = 'src'
+    outputFormat = 'pretty'
 }
 
 lineCountConfig {
     extensions = []
     ignoreEmpty = true
     outputFormat = 'pretty' // Options: 'simple' or 'pretty'
-    dir='src'
+    dir = 'src'
 }
 ```
 - nyní stačí z kořene našeho projektu spustit konkrétní plugin
