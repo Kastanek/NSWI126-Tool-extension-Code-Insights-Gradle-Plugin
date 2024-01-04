@@ -18,9 +18,9 @@ import java.util.stream.Stream;
 public class LineCountPlugin implements Plugin<Project> {
     @Override
     public void apply(Project project) {
-        project.getExtensions().create("lineCountConfig", LineCountExtension.class);
+        project.getExtensions().create("linesInsightsConfig", LineCountExtension.class);
 
-        project.getTasks().create("countLines", LineCountTask.class);
+        project.getTasks().create("linesInsights", LineCountTask.class);
     }
 
     public static class LineCountTask extends DefaultTask {

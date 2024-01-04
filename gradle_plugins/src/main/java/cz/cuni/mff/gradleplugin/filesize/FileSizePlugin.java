@@ -17,9 +17,9 @@ import java.util.stream.Stream;
 public class FileSizePlugin implements Plugin<Project> {
     @Override
     public void apply(Project project) {
-        project.getExtensions().create("fileSizeConfig", FileSizeExtension.class);
+        project.getExtensions().create("sizeInsightsConfig", FileSizeExtension.class);
 
-        project.getTasks().create("calculateFileSize", FileSizeTask.class);
+        project.getTasks().create("sizeInsights", FileSizeTask.class);
     }
 
     public static class FileSizeTask extends DefaultTask {

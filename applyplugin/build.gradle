@@ -1,21 +1,21 @@
 buildscript {
     dependencies {
-        classpath files('libs/gradle_plugins-1.0.jar')
+        classpath files('libs/code_insights.jar')
     }
 }
 plugins {
     id 'java'
 }
-apply plugin: 'cz.cuni.mff.gradleplugin.filesize'
-apply plugin: 'cz.cuni.mff.gradleplugin.linecount'
+apply plugin: 'cz.cuni.mff.gradleplugin.sizeinsights'
+apply plugin: 'cz.cuni.mff.gradleplugin.linesinsights'
 
-fileSizeConfig {
+sizeInsightsConfig {
     extensions = [] // File extensions without the dot eg. 'java', 'json'
     dir = 'src'
     outputFormat = 'pretty'
 }
 
-lineCountConfig {
+linesInsightsConfig {
     extensions = []  // File extensions without the dot eg. 'java', 'json'
     ignoreEmpty = true
     outputFormat = 'pretty' // Options: 'simple' or 'pretty'

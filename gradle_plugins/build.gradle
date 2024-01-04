@@ -6,17 +6,17 @@ plugins {
 gradlePlugin {
     plugins {
         filesize {
-            id = 'cz.cuni.mff.gradleplugin.filesize'
+            id = 'cz.cuni.mff.gradleplugin.sizeinsights'
             implementationClass = 'cz.cuni.mff.gradleplugin.filesize.FileSizePlugin'
         }
         linecount{
-            id = 'cz.cuni.mff.gradleplugin.linecount'
+            id = 'cz.cuni.mff.gradleplugin.linesinsights'
             implementationClass = 'cz.cuni.mff.gradleplugin.linecount.LineCountPlugin'
         }
     }
 }
 
-group 'cz.cuni.mff.gradleplugin' // Your organization's or project's group ID
+group 'cz.cuni.mff.gradleplugin'
 version '1.0'
 
 repositories {
