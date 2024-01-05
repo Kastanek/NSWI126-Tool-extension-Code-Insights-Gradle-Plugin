@@ -9,8 +9,8 @@
   - [linecont](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/linecount/) obsahuje zdrojové kódy pro linecount plugin
 - spuštěním příkazu `gradle build` z adresáře [gradle_plugins](./gradle_plugins/) dojde k vytvoření [code_insights.jar](./code_insights.jar) obsahující oba funkční tasky připravené k použití
 ## Použití
-- projekt [applyplugin](./applyplugin/) obsahuje ukázkové použití pluginu, důležitý je adresář libs a build.gradle
-- pro účely předmětu není plugin publikován v [Gradle Plugin Portal](https://plugins.gradle.org/), je tedy nutné přidat .jar soubor do projektu, v tomto případě doporučuji vytvořit v rkořenovém adresáři projetku adresář `libs` a do něj .jar přidat
+- projekt [applyplugin](./applyplugin/) obsahuje ukázkové použití pluginu, důležitý je adresář [libs](./applyplugin/libs/) a [build.gradle](./applyplugin/build.gradle)
+- pro účely předmětu není plugin publikován v [Gradle Plugin Portal](https://plugins.gradle.org/), je tedy nutné nejprve [plugin stáhnout](./code_insights.jar) a přidat do projektu, doporučuji vytvořit v kořenovém adresáři projetku adresář `libs` a do něj stažený `.jar` přidat
 - nyní je třeba upravit `build.gradle`(Groovy) přidáním následujících konfiguračních fragmentů
 ```groovy
 buildscript {
@@ -27,7 +27,7 @@ apply plugin: 'cz.cuni.mff.gradleplugin.linesinsights'
 sizeInsightsConfig {
     extensions = [] // File extensions without the dot eg. 'java', 'json'
     dir = 'src'
-    outputFormat = 'pretty'
+    outputFormat = 'pretty' // Options: 'simple' or 'pretty'
 }
 
 linesInsightsConfig {
@@ -39,8 +39,7 @@ linesInsightsConfig {
 ```
 - nyní stačí z kořene projektu spustit konkrétní plugin
 - `gradle sizeInsights` / `gradle linesInsights`
-- ukázkový výstup:
-![output](./gradleplug.PNG)
+  
 ### Konfigurace
 - jak lze vidět na předchozím fragmentu, oba pluginy poskytují několik konfiguračních možností
 #### extensions
@@ -59,3 +58,5 @@ linesInsightsConfig {
  - true - ignoruje prázdné řádky v souboru
  - false - default, započítává do výsledku i prázdné řádky
 
+### Ukázkový výstup
+![output](./gradleplug.PNG)
