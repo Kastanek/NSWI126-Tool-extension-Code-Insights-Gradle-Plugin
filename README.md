@@ -55,8 +55,8 @@ linesInsightsConfig {
 #### ignoreEmpty
 - pouze pro lineCount plugin
 - možnosti:
- - true - ignoruje prázdné řádky v souboru
- - false - default, započítává do výsledku i prázdné řádky
+  - true - ignoruje prázdné řádky v souboru
+  - false - default, započítává do výsledku i prázdné řádky
 
 ### Ukázkový výstup
 ![output](./gradleplug.PNG)
