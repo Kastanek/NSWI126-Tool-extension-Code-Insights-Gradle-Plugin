@@ -4,12 +4,12 @@
   - `gradle linesInsights`
   - `gradle sizeInsights`
 ## Tvorba pluginu
-- projekt [gradle_plugins](./gradle_plugins) obsahuje kód pro vytvoření pluginu a obsahuje následující dva package:
-  - [filesize](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/filesize/) obsahuje zdrojové kódy pro filesize plugin
-  - [linecount](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/linecount/) obsahuje zdrojové kódy pro linecount plugin
-- spuštěním příkazu `gradle build` z adresáře [gradle_plugins](./gradle_plugins/) dojde k vytvoření [code_insights.jar](./code_insights.jar) obsahující oba funkční tasky připravené k použití
+- projekt [gradle_plugins](./gradle_plugins) obsahuje kód pro vytvoření pluginu v následujících dvou packages:
+  - [filesize](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/filesize/) – zdrojové kódy pro sizeInsights plugin
+  - [linecount](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/linecount/) – zdrojové kódy pro linesInsights plugin
+- spuštěním příkazu `gradle build` z adresáře [gradle_plugins](./gradle_plugins/) dojde k vytvoření [code_insights.jar](./code_insights.jar) obsahující oba funkční pluginy připravené k použití
 ## Použití
-- projekt [applyplugin](./applyplugin/) obsahuje ukázkové použití pluginu, důležitý je adresář [libs](./applyplugin/libs/) a [build.gradle](./applyplugin/build.gradle)
+- projekt [applyplugin](./applyplugin/) obsahuje ukázkové použití pluginů, důležitý je adresář [libs](./applyplugin/libs/) a [build.gradle](./applyplugin/build.gradle)
 - pro účely předmětu není plugin publikován v [Gradle Plugin Portal](https://plugins.gradle.org/), je tedy nutné nejprve [plugin stáhnout](./code_insights.jar) a přidat do projektu, doporučuji vytvořit v kořenovém adresáři projetku adresář `libs` a do něj stažený `.jar` přidat
 - nyní je třeba upravit `build.gradle`(Groovy) přidáním následujících konfiguračních fragmentů
 ```groovy
@@ -37,7 +37,7 @@ linesInsightsConfig {
     dir = 'src'
 }
 ```
-- nyní stačí z kořene projektu spustit konkrétní plugin
+- nyní stačí z kořene projektu spustit konkrétní plugin pomocí odpovídajícího tasku
 - `gradle sizeInsights` / `gradle linesInsights`
   
 ### Konfigurace
