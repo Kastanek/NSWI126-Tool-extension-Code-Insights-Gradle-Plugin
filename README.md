@@ -7,7 +7,7 @@
 - projekt [gradle_plugins](./gradle_plugins) obsahuje dva package:
   - [filesize](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/filesize/) obsahuje zdrojové kódy pro filesize plugin
   - [linecont](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/linecount/) obsahuje zdrojové kódy pro linecount plugin
-- spuštěním příkazu `gradle build` z adresáře [gradle_plugins](./gradle_plugins/) dojde k vytvoření `code_insights.jar` obsahující oba funkční pluginy připravené k použití
+- spuštěním příkazu `gradle build` z adresáře [gradle_plugins](./gradle_plugins/) dojde k vytvoření [code_insights.jar](./code_insights.jar) obsahující oba funkční tasky připravené k použití
 ## Použití
 - projekt [applyplugin](./applyplugin/) obsahuje ukázkové použití pluginu, důležitý je adresář libs a build.gradle
 - pro účely předmětu není plugin publikován v [Gradle Plugin Portal](https://plugins.gradle.org/), je tedy nutné přidat .jar soubor do projektu, v tomto případě doporučuji vytvořit v rkořenovém adresáři projetku adresář `libs` a do něj .jar přidat
@@ -39,6 +39,8 @@ linesInsightsConfig {
 ```
 - nyní stačí z kořene projektu spustit konkrétní plugin
 - `gradle sizeInsights` / `gradle linesInsights`
+- ukázkový výstup:
+![output](./gradleplug.PNG)
 ### Konfigurace
 - jak lze vidět na předchozím fragmentu, oba pluginy poskytují několik konfiguračních možností
 #### extensions
