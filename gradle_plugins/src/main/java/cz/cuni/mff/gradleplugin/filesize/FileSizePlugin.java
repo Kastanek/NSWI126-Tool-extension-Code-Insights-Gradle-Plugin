@@ -14,6 +14,9 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Stream;
 
+/**
+ * Defines plugin for calculation of file sizes
+ */
 public class FileSizePlugin implements Plugin<Project> {
     @Override
     public void apply(Project project) {

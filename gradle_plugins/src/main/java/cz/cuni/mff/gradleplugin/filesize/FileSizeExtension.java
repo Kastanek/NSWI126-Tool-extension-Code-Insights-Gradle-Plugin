@@ -5,6 +5,9 @@ import org.gradle.api.Project;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Contains configuration properties for sizeInsights task
+ */
 public class FileSizeExtension {
     private List<String> extensions = new ArrayList<>();
     private String dir = ".";

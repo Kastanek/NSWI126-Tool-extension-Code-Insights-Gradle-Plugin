@@ -15,6 +15,9 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Stream;
 
+/**
+ * Defines plugin for counting lines in files
+ */
 public class LineCountPlugin implements Plugin<Project> {
     @Override
     public void apply(Project project) {

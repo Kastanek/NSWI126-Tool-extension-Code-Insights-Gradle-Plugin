@@ -3,6 +3,9 @@ package cz.cuni.mff.gradleplugin.linecount;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Contains configuration properties for linesInsights task
+ */
 public class LineCountExtension {
     private List<String> extensions = new ArrayList<>();
     private String dir = ".";
