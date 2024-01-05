@@ -1,42 +1,45 @@
 # Code Insights gradle plugin
-- plugin pro gradle umožňující uživateli zobrazit statistiky ohledně počtu řádků a velikostí jednotlivých souborů
-
+- plugin pro gradle umožňující uživateli pomocí gradle tasků zobrazit statistiky ohledně počtu řádků a velikostí jednotlivých souborů
+- obsahuje dva tasky
+  - `gradle linesInsights`
+  - `gradle sizeInsights`
 ## Tvorba pluginu
-- projekt [gradle_plugins](./gradle_plugins) obsahuje dva package:
+- projekt [gradle_plugins](./gradle_plugins) obsahuje kód pro vytvoření pluginu a obsahuje následující dva package:
   - [filesize](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/filesize/) obsahuje zdrojové kódy pro filesize plugin
-  - [linecont](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/linecount/) obsahuje zdrojové kódy pro linecount plugin
-- spuštěním příkazu `gradle build` z adresáře [gradle_plugins](./gradle_plugins/) dojde k vytvoření `code_insights.jar` obsahující oba funkční pluginy připravené k použití
+  - [linecount](./gradle_plugins/src/main/java/cz/cuni/mff/gradleplugin/linecount/) obsahuje zdrojové kódy pro linecount plugin
+- spuštěním příkazu `gradle build` z adresáře [gradle_plugins](./gradle_plugins/) dojde k vytvoření [code_insights.jar](./code_insights.jar) obsahující oba funkční tasky připravené k použití
 ## Použití
-- projekt [applyplugin](./applyplugin/) obsahuje ukázkové použití pluginu, důležitý je adresář libs a build.gradle
-- pro účely předmětu není plugin publikován v [Gradle Plugin Portal](https://plugins.gradle.org/), je tedy nutné přidat .jar soubor do projektu, v tomto případě doporučuji vytvořit v rkořenovém adresáři projetku adresář `libs` a do něj .jar přidat
+- projekt [applyplugin](./applyplugin/) obsahuje ukázkové použití pluginu, důležitý je adresář [libs](./applyplugin/libs/) a [build.gradle](./applyplugin/build.gradle)
+- pro účely předmětu není plugin publikován v [Gradle Plugin Portal](https://plugins.gradle.org/), je tedy nutné nejprve [plugin stáhnout](./code_insights.jar) a přidat do projektu, doporučuji vytvořit v kořenovém adresáři projetku adresář `libs` a do něj stažený `.jar` přidat
 - nyní je třeba upravit `build.gradle`(Groovy) přidáním následujících konfiguračních fragmentů
 ```groovy
 buildscript {
     dependencies {
-        classpath  files('libs/gradle_plugins-1.0.jar')
+        classpath files('libs/code_insights.jar')
     }
 }
 plugins {
     id 'java'
 }
-apply plugin: 'cz.cuni.mff.gradleplugin.filesize'
-apply plugin: 'cz.cuni.mff.gradleplugin.linecount'
+apply plugin: 'cz.cuni.mff.gradleplugin.sizeinsights'
+apply plugin: 'cz.cuni.mff.gradleplugin.linesinsights'
 
-fileSizeConfig {
-    extensions = [] // specify the desired file extensions
+sizeInsightsConfig {
+    extensions = [] // File extensions without the dot eg. 'java', 'json'
     dir = 'src'
-    outputFormat = 'pretty'
+    outputFormat = 'pretty' // Options: 'simple' or 'pretty'
 }
 
-lineCountConfig {
-    extensions = []
+linesInsightsConfig {
+    extensions = []  // File extensions without the dot eg. 'java', 'json'
     ignoreEmpty = true
     outputFormat = 'pretty' // Options: 'simple' or 'pretty'
     dir = 'src'
 }
 ```
 - nyní stačí z kořene projektu spustit konkrétní plugin
-- `gradle calculateFileSize` / `gradle countLines`
+- `gradle sizeInsights` / `gradle linesInsights`
+  
 ### Konfigurace
 - jak lze vidět na předchozím fragmentu, oba pluginy poskytují několik konfiguračních možností
 #### extensions
@@ -47,11 +50,13 @@ lineCountConfig {
 - zpravidla adresář `src`, default kořenový adresář
 #### outputFormat
 - možnosti
-  - simple - vypíše soubory pouze pod sebe s příslušnou hodnotou
+  - simple - default, vypíše soubory pouze pod sebe s příslušnou hodnotou
   - pretty - vypíše soubory včetně adresářu ve stromovité struktuře
 #### ignoreEmpty
 - pouze pro lineCount plugin
 - možnosti:
- - true - ignoruje prázdné řádky v souboru
- - false - započítává do výsledku i prázdné řádky
+  - true - ignoruje prázdné řádky v souboru
+  - false - default, započítává do výsledku i prázdné řádky
 
+### Ukázkový výstup
+![output](./gradleplug.PNG)
