@@ -1,6 +1,6 @@
 # Code Insights gradle plugin
-- plugin pro gradle umožňující uživateli pomocí gradle tasků zobrazit statistiky ohledně počtu řádků a velikostí jednotlivých souborů
-- obsahuje dva tasky
+- `.jar` soubor se dvěma pluginy pro gradle umožňující uživateli pomocí gradle tasků zobrazit statistiky ohledně počtu řádků a velikostí jednotlivých souborů
+- obsahuje dva spustitelné tasky
   - `gradle linesInsights`
   - `gradle sizeInsights`
 ## Tvorba pluginu
